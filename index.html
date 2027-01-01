@@ -24,7 +24,6 @@ body {
   overflow: hidden;
 }
 
-/* ESCENAS */
 
 .scene {
   position: fixed;
@@ -88,7 +87,6 @@ p {
   text-shadow: 0 2px 12px #000;
 }
 
-/* BOTONES */
 
 button {
   margin-top: 35px;
@@ -107,7 +105,6 @@ button:hover {
   transform: translateY(-3px);
 }
 
-/* IMÁGENES */
 
 #intro {
   background-image: url("./images/camino.webp");
@@ -137,7 +134,6 @@ button:hover {
   background-image: url("./images/camino.webp");
 }
 
-/* APARICIÓN DE LOS TEXTOS */
 
 .text-line {
   opacity: 0;
@@ -150,7 +146,6 @@ button:hover {
   transform: translateY(0);
 }
 
-/* INDICADOR DE PROGRESO */
 
 .progress {
   position: fixed;
@@ -175,7 +170,6 @@ button:hover {
   box-shadow: 0 0 10px var(--gold);
 }
 
-/* FIRMA */
 
 .signature {
   margin-top: 45px;
@@ -183,8 +177,6 @@ button:hover {
   letter-spacing: 7px;
   font-size: 14px;
 }
-
-/* BOTÓN DE MÚSICA */
 
 .music {
   position: fixed;
@@ -200,11 +192,6 @@ button:hover {
   background: rgba(0,0,0,.75);
 }
 
-/*
-  REPRODUCTOR FUERA DE LA PANTALLA.
-  No debe ocupar espacio visible ni mostrar
-  el cuadro de YouTube.
-*/
 
 #player {
   position: fixed !important;
@@ -220,26 +207,38 @@ button:hover {
 }
 
 #player iframe {
+  position: absolute !important;
   width: 1px !important;
   height: 1px !important;
   border: 0 !important;
 }
 
-/* ANIMACIONES */
+
+iframe[src*="youtube.com"],
+iframe[src*="youtube-nocookie.com"] {
+  position: fixed !important;
+  width: 1px !important;
+  height: 1px !important;
+  left: -10000px !important;
+  top: -10000px !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  border: 0 !important;
+}
+
 
 @keyframes appear {
   from {
     opacity: 0;
     transform: translateY(20px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* ADAPTACIÓN A MÓVILES */
 
 @media(max-width: 600px) {
   .scene {
@@ -256,7 +255,6 @@ button:hover {
 
 <body>
 
-<!-- INDICADOR -->
 
 <div class="progress">
   <span class="dot active"></span>
@@ -268,143 +266,109 @@ button:hover {
   <span class="dot"></span>
 </div>
 
-<!-- INTRODUCCIÓN -->
 
 <section class="scene active" id="intro">
   <div class="content">
     <div class="eyebrow">un pequeño recorrido</div>
-
     <h1>Hay lugares...</h1>
-
     <p>
       que parecen guardar momentos<br>
       incluso cuando el tiempo sigue avanzando.
     </p>
-
     <button onclick="goTo(1)">Entrar</button>
   </div>
 </section>
 
-<!-- ESCENA 1 -->
 
 <section class="scene" id="scene1">
   <div class="content">
     <div class="eyebrow">01 · una pausa</div>
-
     <h1>Por un instante</h1>
-
     <p class="text-line">
       Me gusta pensar que algunos momentos
       no necesitan ser extraordinarios
       para quedarse con nosotros.
     </p>
-
     <button onclick="goTo(2)">Continuar</button>
   </div>
 </section>
 
-<!-- ESCENA 2 -->
 
 <section class="scene" id="scene2">
   <div class="content">
     <div class="eyebrow">02 · recuerdos</div>
-
     <h1>Hay cosas que permanecen</h1>
-
     <p class="text-line">
       Una conversación, una sonrisa,
       una pequeña ilusión que apareció
       sin avisar.
     </p>
-
     <button onclick="goTo(3)">Continuar</button>
   </div>
 </section>
 
-<!-- ESCENA 3 -->
+
 
 <section class="scene" id="scene3">
   <div class="content">
     <div class="eyebrow">03 · algo que quería decir</div>
-
     <h1>Quizá nunca lo dije bien</h1>
-
     <p class="text-line">
       Hubo una parte de mí que quiso conocerte más,
       compartir tiempo contigo y descubrir
       qué podía llegar a ser todo aquello.
     </p>
-
     <button onclick="goTo(4)">Leer un poco más</button>
   </div>
 </section>
 
-<!-- ESCENA 4 -->
+
 
 <section class="scene" id="scene4">
   <div class="content">
     <div class="eyebrow">04 · lo bonito también cuenta</div>
-
     <h1>Y aun así...</h1>
-
     <p class="text-line">
       No todo tiene que durar para haber sido bonito.
       A veces basta con agradecer lo que existió,
       sin exigirle al recuerdo que se convierta
       en algo distinto.
     </p>
-
     <button onclick="goTo(5)">Continuar</button>
   </div>
 </section>
 
-<!-- ESCENA 5 -->
-
 <section class="scene" id="scene5">
   <div class="content">
     <div class="eyebrow">05 · antes de seguir</div>
-
     <h1>Quería dejarte esto</h1>
-
     <p class="text-line">
       No escribo para pedirte una respuesta
       ni para cambiar lo que sientes.
       Simplemente quería despedirme de esta
       pequeña ilusión con cariño.
-
       <br><br>
-
       Te deseo cosas bonitas,
       caminos tranquilos y motivos para sonreír.
       Cuídate mucho.
     </p>
-
     <button onclick="goTo(6)">Una última cosa</button>
   </div>
 </section>
 
-<!-- FINAL -->
-
 <section class="scene" id="scene6">
   <div class="content">
     <div class="eyebrow">fin del recorrido</div>
-
     <h1>Y eso era todo...</h1>
-
     <p class="text-line">
       Gracias por haber sido parte
       de un pequeño capítulo de mi vida.
     </p>
-
     <div class="signature">Deriva</div>
   </div>
 </section>
 
-<!-- REPRODUCTOR OCULTO -->
-
 <div id="player" aria-hidden="true"></div>
-
-<!-- CONTROL DE MÚSICA -->
 
 <div class="music">
   <button id="musicButton" onclick="toggleMusic()">
@@ -427,8 +391,6 @@ const scenes = [
 let current = 0;
 let musicStarted = false;
 
-/* MOSTRAR TEXTOS */
-
 function showText(scene) {
   const text = scene.querySelector(".text-line");
 
@@ -439,8 +401,6 @@ function showText(scene) {
   }
 }
 
-/* CAMBIAR ESCENAS */
-
 function goTo(index) {
   if (index < 0 || index >= scenes.length) return;
 
@@ -450,7 +410,6 @@ function goTo(index) {
   current = index;
 
   const next = document.getElementById(scenes[current]);
-
   next.classList.add("active");
 
   document.querySelectorAll(".dot").forEach((dot, i) => {
@@ -465,8 +424,6 @@ function goTo(index) {
 
   showText(next);
 }
-
-/* MÚSICA */
 
 function toggleMusic() {
   const player = document.getElementById("player");
@@ -493,8 +450,6 @@ function toggleMusic() {
 
   }
 }
-
-/* INICIAR */
 
 showText(document.getElementById("intro"));
 
