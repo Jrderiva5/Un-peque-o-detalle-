@@ -24,6 +24,8 @@ body {
   overflow: hidden;
 }
 
+/* ESCENAS */
+
 .scene {
   position: fixed;
   inset: 0;
@@ -86,6 +88,8 @@ p {
   text-shadow: 0 2px 12px #000;
 }
 
+/* BOTONES */
+
 button {
   margin-top: 35px;
   padding: 13px 30px;
@@ -106,34 +110,34 @@ button:hover {
 /* IMÁGENES */
 
 #intro {
-  background-image: url("./imagenes/camino.jpg");
+  background-image: url("./images/camino.webp");
 }
 
 #scene1 {
-  background-image: url("./imagenes/ventana.jpg");
+  background-image: url("./images/ventana.webp");
 }
 
 #scene2 {
-  background-image: url("./imagenes/lluvia.jpg");
+  background-image: url("./images/lluvia.webp");
 }
 
 #scene3 {
-  background-image: url("./imagenes/carta.jpg");
+  background-image: url("./images/carta.webp");
 }
 
 #scene4 {
-  background-image: url("./imagenes/flores.jpg");
+  background-image: url("./images/flores.webp");
 }
 
 #scene5 {
-  background-image: url("./imagenes/jardin%20nocturno.jpg");
+  background-image: url("./images/jardin-nocturno.webp");
 }
 
 #scene6 {
-  background-image: url("./imagenes/camino.jpg");
+  background-image: url("./images/camino.webp");
 }
 
-/* TEXTOS */
+/* APARICIÓN DE LOS TEXTOS */
 
 .text-line {
   opacity: 0;
@@ -146,7 +150,7 @@ button:hover {
   transform: translateY(0);
 }
 
-/* PROGRESO */
+/* INDICADOR DE PROGRESO */
 
 .progress {
   position: fixed;
@@ -193,13 +197,13 @@ button:hover {
   margin: 0;
   padding: 11px 18px;
   font-size: 11px;
-  background: rgba(0,0,0,.65);
+  background: rgba(0,0,0,.75);
 }
 
 /*
-  REPRODUCTOR INVISIBLE:
-  permanece fuera de la pantalla para que
-  no aparezca el cuadro de YouTube.
+  REPRODUCTOR FUERA DE LA PANTALLA.
+  No debe ocupar espacio visible ni mostrar
+  el cuadro de YouTube.
 */
 
 #player {
@@ -210,6 +214,7 @@ button:hover {
   top: -10000px !important;
   overflow: hidden !important;
   opacity: 0 !important;
+  visibility: hidden !important;
   pointer-events: none !important;
   border: 0 !important;
 }
@@ -220,18 +225,21 @@ button:hover {
   border: 0 !important;
 }
 
-/* ANIMACIÓN */
+/* ANIMACIONES */
 
 @keyframes appear {
   from {
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
+
+/* ADAPTACIÓN A MÓVILES */
 
 @media(max-width: 600px) {
   .scene {
@@ -265,11 +273,14 @@ button:hover {
 <section class="scene active" id="intro">
   <div class="content">
     <div class="eyebrow">un pequeño recorrido</div>
+
     <h1>Hay lugares...</h1>
+
     <p>
       que parecen guardar momentos<br>
       incluso cuando el tiempo sigue avanzando.
     </p>
+
     <button onclick="goTo(1)">Entrar</button>
   </div>
 </section>
@@ -279,12 +290,15 @@ button:hover {
 <section class="scene" id="scene1">
   <div class="content">
     <div class="eyebrow">01 · una pausa</div>
+
     <h1>Por un instante</h1>
+
     <p class="text-line">
       Me gusta pensar que algunos momentos
       no necesitan ser extraordinarios
       para quedarse con nosotros.
     </p>
+
     <button onclick="goTo(2)">Continuar</button>
   </div>
 </section>
@@ -294,12 +308,15 @@ button:hover {
 <section class="scene" id="scene2">
   <div class="content">
     <div class="eyebrow">02 · recuerdos</div>
+
     <h1>Hay cosas que permanecen</h1>
+
     <p class="text-line">
       Una conversación, una sonrisa,
       una pequeña ilusión que apareció
       sin avisar.
     </p>
+
     <button onclick="goTo(3)">Continuar</button>
   </div>
 </section>
@@ -309,12 +326,15 @@ button:hover {
 <section class="scene" id="scene3">
   <div class="content">
     <div class="eyebrow">03 · algo que quería decir</div>
+
     <h1>Quizá nunca lo dije bien</h1>
+
     <p class="text-line">
       Hubo una parte de mí que quiso conocerte más,
       compartir tiempo contigo y descubrir
       qué podía llegar a ser todo aquello.
     </p>
+
     <button onclick="goTo(4)">Leer un poco más</button>
   </div>
 </section>
@@ -324,13 +344,16 @@ button:hover {
 <section class="scene" id="scene4">
   <div class="content">
     <div class="eyebrow">04 · lo bonito también cuenta</div>
+
     <h1>Y aun así...</h1>
+
     <p class="text-line">
       No todo tiene que durar para haber sido bonito.
       A veces basta con agradecer lo que existió,
       sin exigirle al recuerdo que se convierta
       en algo distinto.
     </p>
+
     <button onclick="goTo(5)">Continuar</button>
   </div>
 </section>
@@ -340,17 +363,22 @@ button:hover {
 <section class="scene" id="scene5">
   <div class="content">
     <div class="eyebrow">05 · antes de seguir</div>
+
     <h1>Quería dejarte esto</h1>
+
     <p class="text-line">
       No escribo para pedirte una respuesta
       ni para cambiar lo que sientes.
       Simplemente quería despedirme de esta
       pequeña ilusión con cariño.
+
       <br><br>
+
       Te deseo cosas bonitas,
       caminos tranquilos y motivos para sonreír.
       Cuídate mucho.
     </p>
+
     <button onclick="goTo(6)">Una última cosa</button>
   </div>
 </section>
@@ -360,18 +388,23 @@ button:hover {
 <section class="scene" id="scene6">
   <div class="content">
     <div class="eyebrow">fin del recorrido</div>
+
     <h1>Y eso era todo...</h1>
+
     <p class="text-line">
       Gracias por haber sido parte
       de un pequeño capítulo de mi vida.
     </p>
+
     <div class="signature">Deriva</div>
   </div>
 </section>
 
-<!-- MÚSICA -->
+<!-- REPRODUCTOR OCULTO -->
 
 <div id="player" aria-hidden="true"></div>
+
+<!-- CONTROL DE MÚSICA -->
 
 <div class="music">
   <button id="musicButton" onclick="toggleMusic()">
@@ -394,6 +427,8 @@ const scenes = [
 let current = 0;
 let musicStarted = false;
 
+/* MOSTRAR TEXTOS */
+
 function showText(scene) {
   const text = scene.querySelector(".text-line");
 
@@ -404,6 +439,8 @@ function showText(scene) {
   }
 }
 
+/* CAMBIAR ESCENAS */
+
 function goTo(index) {
   if (index < 0 || index >= scenes.length) return;
 
@@ -413,6 +450,7 @@ function goTo(index) {
   current = index;
 
   const next = document.getElementById(scenes[current]);
+
   next.classList.add("active");
 
   document.querySelectorAll(".dot").forEach((dot, i) => {
@@ -427,6 +465,8 @@ function goTo(index) {
 
   showText(next);
 }
+
+/* MÚSICA */
 
 function toggleMusic() {
   const player = document.getElementById("player");
@@ -453,6 +493,8 @@ function toggleMusic() {
 
   }
 }
+
+/* INICIAR */
 
 showText(document.getElementById("intro"));
 
