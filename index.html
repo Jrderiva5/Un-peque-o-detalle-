@@ -3,529 +3,441 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Un pequeño detalle 🌷</title>
+<title>Deriva</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400&display=swap');
-
-:root {
-  --gold: #e8c987;
-  --cream: #f5ead8;
-  --dark: #101810;
-}
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+:root {
+  --gold: #e8c995;
+  --cream: #f5ead8;
 }
 
 body {
-  background: var(--dark);
+  background: #080b0c;
   color: var(--cream);
-  font-family: 'Poppins', sans-serif;
-  overflow-x: hidden;
-}
-
-section {
-  min-height: 100vh;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 35px 22px;
+  font-family: Georgia, serif;
   overflow: hidden;
 }
 
-.background {
-  position: absolute;
+.scene {
+  position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-  opacity: .52;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.3s ease, visibility 1.3s;
+  background-size: cover;
+  background-position: center;
 }
 
-.overlay {
+.scene.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.scene::before {
+  content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
   background: linear-gradient(
-    to bottom,
-    rgba(5, 12, 8, .35),
-    rgba(5, 12, 8, .76)
+    180deg,
+    rgba(0,0,0,.22),
+    rgba(0,0,0,.48) 45%,
+    rgba(0,0,0,.78)
   );
 }
 
 .content {
   position: relative;
   z-index: 2;
-  width: min(680px, 100%);
+  max-width: 700px;
+  text-align: center;
+  animation: appear 1.5s ease both;
 }
 
-h1, h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 400;
+.eyebrow {
   color: var(--gold);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font-size: 10px;
+  margin-bottom: 25px;
 }
 
 h1 {
-  font-size: clamp(3rem, 9vw, 5.5rem);
-  margin-bottom: 18px;
-}
-
-h2 {
-  font-size: clamp(2.4rem, 7vw, 4rem);
-  margin-bottom: 22px;
+  font-size: clamp(36px, 7vw, 70px);
+  font-weight: normal;
+  margin-bottom: 25px;
+  text-shadow: 0 3px 20px #000;
 }
 
 p {
-  font-size: clamp(.95rem, 2.5vw, 1.12rem);
-  line-height: 2;
-  font-weight: 300;
-  color: #f1e8d9;
+  font-size: clamp(16px, 2.5vw, 20px);
+  line-height: 1.9;
+  color: #f2e9dc;
+  text-shadow: 0 2px 12px #000;
 }
 
 button {
-  margin-top: 32px;
-  padding: 13px 29px;
-  border: 1px solid rgba(232, 201, 135, .8);
-  background: rgba(15, 25, 17, .35);
-  color: var(--gold);
-  font-family: 'Poppins', sans-serif;
-  font-size: .85rem;
-  letter-spacing: 1px;
+  margin-top: 35px;
+  padding: 13px 30px;
+  border: 1px solid rgba(232,201,149,.8);
+  background: rgba(15,15,15,.25);
+  color: white;
+  font-family: Georgia, serif;
+  letter-spacing: 2px;
   cursor: pointer;
-  transition: .35s;
+  transition: .4s;
 }
 
 button:hover {
-  background: var(--gold);
-  color: #172016;
+  background: rgba(232,201,149,.2);
   transform: translateY(-3px);
 }
 
-.small-note {
-  margin-top: 18px;
-  font-size: .75rem;
-  letter-spacing: 2px;
-  color: #d7c7a7;
-  opacity: .8;
+#intro {
+  background-image: url("images/camino.webp");
 }
 
-.hidden {
-  display: none;
+#scene1 {
+  background-image: url("images/ventana.webp");
 }
 
-.fade {
+#scene2 {
+  background-image: url("images/lluvia.webp");
+}
+
+#scene3 {
+  background-image: url("images/carta.webp");
+}
+
+#scene4 {
+  background-image: url("images/flores.webp");
+}
+
+#scene5 {
+  background-image: url("images/jardin%20nocturno.webp");
+}
+
+#scene6 {
+  background-image: url("images/camino.webp");
+}
+
+.text-line {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 1.5s ease, transform 1.5s ease;
+  transform: translateY(15px);
+  transition: opacity 1.5s, transform 1.5s;
 }
 
-.fade.show {
+.text-line.show {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* Flores y luces */
-
-.particles {
+.music {
   position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 3;
+  z-index: 10;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.music button {
+  margin: 0;
+  font-size: 11px;
+  padding: 10px 16px;
+  background: rgba(0,0,0,.65);
+}
+
+#player {
+  width: 250px;
+  display: none;
+  background: #111;
+  border-radius: 8px;
   overflow: hidden;
 }
 
-.particle {
-  position: absolute;
-  bottom: -40px;
-  color: #e9c987;
-  opacity: 0;
-  animation: floatUp linear infinite;
-  text-shadow: 0 0 15px #e9c987;
+#player iframe {
+  display: block;
+  width: 250px;
+  height: 141px;
+  border: 0;
 }
 
-@keyframes floatUp {
-  0% {
-    transform: translateY(0) rotate(0deg);
-    opacity: 0;
-  }
-  15% { opacity: .65; }
-  85% { opacity: .45; }
-  100% {
-    transform: translateY(-110vh) rotate(180deg);
-    opacity: 0;
-  }
+.progress {
+  position: fixed;
+  z-index: 10;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 7px;
 }
 
-/* Escenas */
-
-#inicio {
-  background: radial-gradient(ellipse at center, #34442c, #101810 75%);
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.35);
+  transition: .5s;
 }
 
-#jardin {
-  background: linear-gradient(135deg, #283b27, #101810);
-}
-
-#recuerdo {
-  background: linear-gradient(135deg, #493b2d, #171a15);
-}
-
-#carta {
-  background: linear-gradient(135deg, #302b27, #151713);
-}
-
-#despedida {
-  background: linear-gradient(135deg, #18251d, #080d0a);
-}
-
-#final {
-  background: linear-gradient(180deg, #17221b, #050806);
-}
-
-.letter {
-  max-width: 590px;
-  margin: auto;
-  padding: 35px 27px;
-  background: rgba(20, 24, 18, .48);
-  border: 1px solid rgba(232, 201, 135, .24);
-  backdrop-filter: blur(5px);
+.dot.active {
+  background: var(--gold);
+  box-shadow: 0 0 10px var(--gold);
 }
 
 .signature {
-  margin-top: 35px;
+  margin-top: 45px;
   color: var(--gold);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2rem;
-  letter-spacing: 3px;
+  letter-spacing: 7px;
+  font-size: 14px;
 }
 
-.music-control {
-  position: fixed;
-  z-index: 10;
-  right: 18px;
-  bottom: 18px;
-  margin: 0;
-  padding: 11px 16px;
-  border-radius: 30px;
-  background: rgba(10, 18, 12, .82);
-  backdrop-filter: blur(8px);
-  font-size: .75rem;
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-#musicPlayer {
-  position: fixed;
-  width: 1px;
-  height: 1px;
-  opacity: .01;
-  pointer-events: none;
-  bottom: 0;
-  left: 0;
-}
+@media(max-width: 600px) {
+  .scene {
+    padding: 22px;
+  }
 
-@media (max-width: 600px) {
-  section { padding: 25px 18px; }
-  .letter { padding: 28px 20px; }
+  .music {
+    bottom: 12px;
+    right: 12px;
+  }
+
+  #player,
+  #player iframe {
+    width: 210px;
+  }
+
+  #player iframe {
+    height: 118px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="particles" id="particles"></div>
-<div id="musicPlayer"></div>
+<div class="progress" id="progress">
+  <span class="dot active"></span>
+  <span class="dot"></span>
+  <span class="dot"></span>
+  <span class="dot"></span>
+  <span class="dot"></span>
+  <span class="dot"></span>
+  <span class="dot"></span>
+</div>
 
-<button class="music-control" id="musicButton" onclick="toggleMusic()">
-  ♫ Activar música
-</button>
+<!-- INTRODUCCIÓN -->
 
-<!-- ESCENA 1: EL INICIO -->
-
-<section id="inicio">
-  <div class="overlay"></div>
-
+<section class="scene active" id="intro">
   <div class="content">
-    <p class="small-note fade show">UN PEQUEÑO DETALLE</p>
-
-    <h1 class="fade show">Hay algo para ti</h1>
-
-    <p class="fade show">
-      A veces, las cosas más bonitas comienzan
-      con un pequeño instante.
+    <div class="eyebrow">un pequeño recorrido</div>
+    <h1>Hay lugares...</h1>
+    <p>
+      que parecen guardar momentos<br>
+      incluso cuando el tiempo sigue avanzando.
     </p>
-
-    <button onclick="goTo('jardin')">
-      Descubrir
-    </button>
+    <button onclick="goTo(1)">Entrar</button>
   </div>
 </section>
 
+<!-- PRIMER MOMENTO -->
 
-<!-- ESCENA 2: EL JARDÍN -->
-
-<section id="jardin">
-  <img class="background" src="images/jardin.jpg" alt="Jardín iluminado"
-       onerror="this.style.display='none'">
-  <div class="overlay"></div>
-
+<section class="scene" id="scene1">
   <div class="content">
-    <p class="small-note fade">UN LUGAR ENTRE RECUERDOS</p>
-
-    <h2 class="fade">Un jardín en medio de la noche</h2>
-
-    <p class="fade">
-      Imaginé un lugar tranquilo, lleno de pequeñas luces
-      y flores que no necesitan ser perfectas para ser bonitas.
+    <div class="eyebrow">01 · una pausa</div>
+    <h1>Por un instante</h1>
+    <p class="text-line">
+      Me gusta pensar que algunos momentos
+      no necesitan ser extraordinarios
+      para quedarse con nosotros.
     </p>
-
-    <p class="fade">
-      Quizá porque hay momentos que merecen quedarse
-      guardados en algún rincón.
-    </p>
-
-    <button onclick="goTo('recuerdo')">
-      Continuar el camino
-    </button>
+    <button onclick="goTo(2)">Continuar</button>
   </div>
 </section>
 
+<!-- SEGUNDO MOMENTO -->
 
-<!-- ESCENA 3: EL RECUERDO -->
-
-<section id="recuerdo">
-  <img class="background" src="images/flores.jpg" alt="Flores al atardecer"
-       onerror="this.style.display='none'">
-  <div class="overlay"></div>
-
+<section class="scene" id="scene2">
   <div class="content">
-    <p class="small-note fade">LO QUE ALGUNA VEZ IMAGINÉ</p>
-
-    <h2 class="fade">Hay encuentros que dejan huella</h2>
-
-    <p class="fade">
-      No sé si fue casualidad, suerte o simplemente
-      uno de esos momentos inesperados.
+    <div class="eyebrow">02 · recuerdos</div>
+    <h1>Hay cosas que permanecen</h1>
+    <p class="text-line">
+      Una conversación, una sonrisa,
+      una pequeña ilusión que apareció
+      sin avisar.
     </p>
-
-    <p class="fade">
-      Pero hubo algo en conocerte que hizo
-      que quisiera descubrir un poquito más.
-    </p>
-
-    <button onclick="goTo('carta')">
-      Hay algo que quiero decirte
-    </button>
+    <button onclick="goTo(3)">Continuar</button>
   </div>
 </section>
 
+<!-- LA CARTA -->
 
-<!-- ESCENA 4: LA CARTA -->
-
-<section id="carta">
-  <img class="background" src="images/carta.jpg" alt="Carta junto a flores"
-       onerror="this.style.display='none'">
-  <div class="overlay"></div>
-
+<section class="scene" id="scene3">
   <div class="content">
-    <p class="small-note fade">UNAS PALABRAS SINCERAS</p>
-
-    <h2 class="fade">Antes de continuar...</h2>
-
-    <div class="letter fade">
-      <p>
-        No sé qué lugar ocuparé en tu historia,
-        ni si alguna vez las cosas pudieron haber sido diferentes.
-      </p>
-
-      <p>
-        Hubo una parte de mí que quiso quedarse,
-        conocerte más y descubrir qué podía llegar a ser todo esto.
-      </p>
-
-      <p>
-        Pero también entendí que no todo lo que uno desea
-        tiene que convertirse en realidad.
-      </p>
-
-      <p>
-        No escribo esto para pedirte nada,
-        ni para que cambies de opinión.
-        Solo quería dejarte algo bonito antes de seguir mi propio camino.
-      </p>
-
-      <p>
-        Espero que la vida te regale momentos bonitos,
-        personas sinceras y muchas razones para sonreír.
-      </p>
-    </div>
-
-    <button onclick="goTo('despedida')">
-      Seguir
-    </button>
+    <div class="eyebrow">03 · algo que quería decir</div>
+    <h1>Quizá nunca lo dije bien</h1>
+    <p class="text-line">
+      Hubo una parte de mí que quiso conocerte más,
+      compartir tiempo contigo y descubrir
+      qué podía llegar a ser todo aquello.
+    </p>
+    <button onclick="goTo(4)">Leer un poco más</button>
   </div>
 </section>
 
+<!-- AGRADECIMIENTO -->
 
-<!-- ESCENA 5: LA DESPEDIDA -->
-
-<section id="despedida">
-  <img class="background" src="images/lluvia.jpg" alt="Ventana con lluvia y luz cálida"
-       onerror="this.style.display='none'">
-  <div class="overlay"></div>
-
+<section class="scene" id="scene4">
   <div class="content">
-    <p class="small-note fade">Y A VECES...</p>
-
-    <h2 class="fade">Dejar ir también es una forma de cuidar</h2>
-
-    <p class="fade">
-      No todos los caminos están hechos para recorrerse juntos.
-      Algunos simplemente se cruzan y nos dejan algo que agradecer.
+    <div class="eyebrow">04 · lo bonito también cuenta</div>
+    <h1>Y aun así...</h1>
+    <p class="text-line">
+      No todo tiene que durar para haber sido bonito.
+      A veces basta con agradecer lo que existió,
+      sin exigirle al recuerdo que se convierta
+      en algo distinto.
     </p>
-
-    <p class="fade">
-      Me quedo con lo bonito, sin pedirle al recuerdo
-      que sea algo más de lo que fue.
-    </p>
-
-    <button onclick="goTo('final')">
-      Una última cosa
-    </button>
+    <button onclick="goTo(5)">Continuar</button>
   </div>
 </section>
 
+<!-- DESPEDIDA -->
 
-<!-- ESCENA 6: EL FINAL -->
-
-<section id="final">
-  <img class="background" src="images/camino.jpg" alt="Camino iluminado durante la noche"
-       onerror="this.style.display='none'">
-  <div class="overlay"></div>
-
+<section class="scene" id="scene5">
   <div class="content">
-    <p class="small-note fade">HASTA AQUÍ</p>
-
-    <h2 class="fade">Gracias por este pequeño capítulo</h2>
-
-    <p class="fade">
+    <div class="eyebrow">05 · antes de seguir</div>
+    <h1>Quería dejarte esto</h1>
+    <p class="text-line">
+      No escribo para pedirte una respuesta
+      ni para cambiar lo que sientes.
+      Simplemente quería despedirme de esta
+      pequeña ilusión con cariño.
+      <br><br>
+      Te deseo cosas bonitas,
+      caminos tranquilos y motivos para sonreír.
       Cuídate mucho.
-      Y que nunca te falten motivos para encontrar belleza
-      incluso en los días más sencillos.
     </p>
-
-    <p class="signature fade">Deriva</p>
+    <button onclick="goTo(6)">Una última cosa</button>
   </div>
 </section>
 
+<!-- FINAL -->
+
+<section class="scene" id="scene6">
+  <div class="content">
+    <div class="eyebrow">fin del recorrido</div>
+    <h1>Y eso era todo...</h1>
+    <p class="text-line">
+      Gracias por haber sido parte
+      de un pequeño capítulo de mi vida.
+    </p>
+    <div class="signature">Deriva</div>
+  </div>
+</section>
+
+<!-- MÚSICA -->
+
+<div class="music">
+  <div id="player"></div>
+  <button id="musicButton" onclick="toggleMusic()">
+    ♫ Escuchar música
+  </button>
+</div>
 
 <script>
-/* Navegación entre escenas */
+const scenes = [
+  "intro",
+  "scene1",
+  "scene2",
+  "scene3",
+  "scene4",
+  "scene5",
+  "scene6"
+];
 
-function goTo(id) {
-  const section = document.getElementById(id);
-
-  section.scrollIntoView({
-    behavior: 'smooth'
-  });
-
-  setTimeout(() => {
-    revealElements(section);
-  }, 450);
-}
-
-
-/* Aparición gradual de los textos */
-
-function revealElements(section) {
-  const elements = section.querySelectorAll('.fade');
-
-  elements.forEach((element, index) => {
-    setTimeout(() => {
-      element.classList.add('show');
-    }, index * 550);
-  });
-}
-
-
-/* Detectar las escenas visibles */
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      revealElements(entry.target);
-    }
-  });
-}, { threshold: 0.3 });
-
-document.querySelectorAll('section').forEach(section => {
-  observer.observe(section);
-});
-
-
-/* Pequeñas luces flotantes */
-
-const particles = document.getElementById('particles');
-
-for (let i = 0; i < 24; i++) {
-  const particle = document.createElement('span');
-
-  particle.className = 'particle';
-  particle.textContent = Math.random() > 0.5 ? '✦' : '✧';
-
-  particle.style.left = Math.random() * 100 + '%';
-  particle.style.animationDuration = (9 + Math.random() * 13) + 's';
-  particle.style.animationDelay = (Math.random() * 12) + 's';
-  particle.style.fontSize = (9 + Math.random() * 13) + 'px';
-
-  particles.appendChild(particle);
-}
-
-
-/* Música: se carga cuando la persona pulsa el botón */
-
+let current = 0;
 let musicStarted = false;
 
-function toggleMusic() {
-  const player = document.getElementById('musicPlayer');
-  const button = document.getElementById('musicButton');
+function showText(scene) {
+  const text = scene.querySelector(".text-line");
 
-  if (!musicStarted) {
-    const videoId = '7h2ryr_uUEs';
-
-    const iframe = document.createElement('iframe');
-    iframe.src =
-      'https://www.youtube-nocookie.com/embed/' +
-      videoId +
-      '?autoplay=1&loop=1&playlist=' +
-      videoId;
-
-    iframe.allow = 'autoplay; encrypted-media';
-    iframe.title = 'Zoé - Labios Rotos';
-
-    player.appendChild(iframe);
-
-    musicStarted = true;
-    button.textContent = '♫ Música activada';
-  } else {
-    const iframe = player.querySelector('iframe');
-
-    if (iframe) {
-      iframe.remove();
-    }
-
-    musicStarted = false;
-    button.textContent = '♫ Activar música';
+  if (text) {
+    setTimeout(() => {
+      text.classList.add("show");
+    }, 500);
   }
 }
+
+function goTo(index) {
+  if (index < 0 || index >= scenes.length) return;
+
+  document.getElementById(scenes[current])
+    .classList.remove("active");
+
+  current = index;
+
+  const next = document.getElementById(scenes[current]);
+  next.classList.add("active");
+
+  document.querySelectorAll(".dot").forEach((dot, i) => {
+    dot.classList.toggle("active", i === current);
+  });
+
+  const text = next.querySelector(".text-line");
+  if (text) text.classList.remove("show");
+
+  showText(next);
+}
+
+function toggleMusic() {
+  const player = document.getElementById("player");
+  const button = document.getElementById("musicButton");
+
+  if (!musicStarted) {
+    player.innerHTML = `
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/7h2ryr_uUEs?autoplay=1&controls=1&rel=0"
+        title="Zoé - Labios Rotos"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    `;
+
+    player.style.display = "block";
+    button.textContent = "♫ Música activada";
+    musicStarted = true;
+  } else {
+    player.innerHTML = "";
+    player.style.display = "none";
+    button.textContent = "♫ Escuchar música";
+    musicStarted = false;
+  }
+}
+
+showText(document.getElementById("intro"));
 </script>
 
 </body>
