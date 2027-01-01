@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un pequeño detalle 🌷</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080d0b;
+    color: #f5ead5;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+    transition: background 3s ease;
+}
+
+section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+button {
+    border: 1px solid #d7b879;
+    background: transparent;
+    color: #e9d5a5;
+    padding: 13px 28px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+    margin-top: 30px;
+    transition: .4s;
+}
+
+button:hover {
+    background: #d7b879;
+    color: #10120d;
+    box-shadow: 0 0 25px #d7b87955;
+}
+
+.hidden {
+    display: none !important;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    font-weight: normal;
+    color: #e8cf91;
+    text-shadow: 0 0 25px #c79b4a55;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.9;
+    max-width: 570px;
+    color: #d9d1c1;
+}
+
+.small {
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #b9a77e;
+    margin-bottom: 25px;
+}
+
+.flowers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.flower {
+    position: absolute;
+    font-size: 25px;
+    opacity: .65;
+    animation: float 8s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-10deg); }
+    50% { transform: translateY(-35px) rotate(15deg); }
+}
+
+.lights {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #f7d78c;
+    box-shadow: 0 0 15px 5px #e8bd6466;
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from { opacity: .2; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    animation: appear 2s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.garden {
+    background:
+      radial-gradient(ellipse at bottom, #243c2b 0%, #101d17 45%, #080d0b 100%);
+}
+
+.card {
+    max-width: 600px;
+    padding: 35px;
+    border: 1px solid #b79c6544;
+    background: #172019aa;
+    backdrop-filter: blur(8px);
+    border-radius: 18px;
+    box-shadow: 0 0 50px #0005;
+}
+
+.card p {
+    margin-top: 20px;
+}
+
+.fade {
+    animation: fade 3s forwards;
+}
+
+@keyframes fade {
+    to { opacity: 0; }
+}
+
+#final {
+    background:
+      radial-gradient(ellipse at center, #25201b 0%, #100e0d 60%, #070707 100%);
+}
+
+.final-text {
+    opacity: 0;
+    transition: opacity 3s ease;
+}
+
+.final-text.show {
+    opacity: 1;
+}
+
+hr {
+    width: 55px;
+    border: 0;
+    border-top: 1px solid #c9a86b;
+    margin: 30px auto;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INICIO -->
+<section id="start" class="garden">
+    <div class="flowers" id="flowers"></div>
+
+    <div class="content">
+        <div class="small">algo preparado con cariño</div>
+        <h1>Un pequeño detalle</h1>
+        <p style="margin-top:20px">
+            Porque a veces las cosas más bonitas
+            merecen un pequeño espacio para existir.
+        </p>
+        <button onclick="openGarden()">Descubrir ✨</button>
+    </div>
+</section>
+
+<!-- JARDÍN -->
+<section id="garden" class="garden hidden">
+    <div class="flowers" id="gardenFlowers"></div>
+
+    <div class="content">
+        <div class="small">un lugar entre tantos</div>
+        <h1>Para ti 🌷</h1>
+        <p style="margin-top:25px">
+            Imagina un lugar donde las flores nunca
+            tienen prisa por crecer, donde las luces
+            aparecen sin pedir permiso y donde todo
+            parece estar un poquito más tranquilo.
+        </p>
+        <button onclick="nextSection('message')">
+            Hay algo más...
+        </button>
+    </div>
+</section>
+
+<!-- MENSAJES -->
+<section id="message" class="garden hidden">
+    <div class="content card">
+        <div class="small">unas pequeñas palabras</div>
+        <h1 style="font-size:38px">¿Sabes?</h1>
+
+        <p>
+            Me pareció bonito crear algo diferente.
+            No todos los días se encuentra a alguien
+            que, de una u otra manera, consigue
+            hacer especiales algunos momentos.
+        </p>
+
+        <hr>
+
+        <p>
+            Y aunque quizás nunca te lo dije de esta
+            manera, me alegra haber coincidido contigo.
+        </p>
+
+        <button onclick="nextSection('transition')">
+            Continuar
+        </button>
+    </div>
+</section>
+
+<!-- CAMBIO -->
+<section id="transition" class="garden hidden">
+    <div class="content">
+        <div class="small">antes de terminar...</div>
+
+        <h1 style="font-size:40px">
+            Hay algo que quería decirte
+        </h1>
+
+        <p style="margin-top:25px">
+            A veces uno prepara detalles sin saber
+            exactamente cómo terminarán las cosas.
+        </p>
+
+        <button onclick="nextSection('final')">
+            Leer lo último
+        </button>
+    </div>
+</section>
+
+<!-- FINAL -->
+<section id="final" class="hidden">
+
+    <div class="content final-text" id="finalText">
+        <div class="small">esta vez, unas últimas palabras</div>
+
+        <h1 style="font-size:42px">
+            Gracias por coincidir
+        </h1>
+
+        <hr>
+
+        <p>
+            No sé qué lugar ocuparé en tu historia,
+            ni si alguna vez las cosas pudieron
+            haber sido diferentes.
+        </p>
+
+        <p style="margin-top:20px">
+            Hubo una parte de mí que quiso quedarse,
+            conocer más de ti y descubrir qué podía
+            llegar a ser todo esto.
+        </p>
+
+        <p style="margin-top:20px">
+            Pero también entendí que no todo lo que
+            uno desea tiene que convertirse en realidad.
+        </p>
+
+        <p style="margin-top:20px">
+            No te escribo esto para pedirte nada,
+            ni para que cambies de opinión.
+        </p>
+
+        <p style="margin-top:20px">
+            Simplemente quería dejarte algo bonito
+            antes de tomar mi propio camino.
+        </p>
+
+        <hr>
+
+        <h1 style="font-size:30px">
+            Cuídate mucho.
+        </h1>
+
+        <p style="margin-top:15px;color:#b9a77e">
+            Y gracias por haber formado parte
+            de un pequeño capítulo de mi vida.
+        </p>
+
+        <p style="margin-top:45px;font-size:13px;letter-spacing:3px">
+            FIN DEL DETALLE.
+        </p>
+    </div>
+</section>
+
+<script>
+
+// Crear flores decorativas
+function createFlowers(container, amount) {
+    const area = document.getElementById(container);
+
+    for (let i = 0; i < amount; i++) {
+        const flower = document.createElement("span");
+        flower.className = "flower";
+        flower.textContent = ["🌷", "✿", "❀", "🌼"][i % 4];
+
+        flower.style.left = Math.random() * 100 + "%";
+        flower.style.top = Math.random() * 100 + "%";
+        flower.style.animationDelay = Math.random() * 6 + "s";
+
+        area.appendChild(flower);
+    }
+}
+
+createFlowers("flowers", 22);
+createFlowers("gardenFlowers", 35);
+
+// Luces flotantes
+function createLights() {
+    document.querySelectorAll(".garden").forEach(section => {
+        for (let i = 0; i < 22; i++) {
+            const light = document.createElement("div");
+            light.className = "lights";
+
+            light.style.left = Math.random() * 100 + "%";
+            light.style.top = Math.random() * 100 + "%";
+            light.style.animationDelay = Math.random() * 4 + "s";
+
+            section.appendChild(light);
+        }
+    });
+}
+
+createLights();
+
+// Navegación
+function openGarden() {
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("garden").classList.remove("hidden");
+}
+
+function nextSection(id) {
+    const sections = ["garden", "message", "transition", "final"];
+
+    sections.forEach(section => {
+        document.getElementById(section).classList.add("hidden");
+    });
+
+    const current = document.getElementById(id);
+    current.classList.remove("hidden");
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+
+    if (id === "final") {
+        setTimeout(() => {
+            document.getElementById("finalText").classList.add("show");
+        }, 1500);
+    }
+}
+
+</script>
+
+</body>
+</html>
