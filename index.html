@@ -106,34 +106,34 @@ button:hover {
 /* IMÁGENES */
 
 #intro {
-  background-image: url("./images/camino.webp");
+  background-image: url("./imagenes/camino.jpg");
 }
 
 #scene1 {
-  background-image: url("./images/ventana.webp");
+  background-image: url("./imagenes/ventana.jpg");
 }
 
 #scene2 {
-  background-image: url("./images/lluvia.webp");
+  background-image: url("./imagenes/lluvia.jpg");
 }
 
 #scene3 {
-  background-image: url("./images/carta.webp");
+  background-image: url("./imagenes/carta.jpg");
 }
 
 #scene4 {
-  background-image: url("./images/flores.webp");
+  background-image: url("./imagenes/flores.jpg");
 }
 
 #scene5 {
-  background-image: url("./images/jardin-nocturno.webp");
+  background-image: url("./imagenes/jardin%20nocturno.jpg");
 }
 
 #scene6 {
-  background-image: url("./images/camino.webp");
+  background-image: url("./imagenes/camino.jpg");
 }
 
-/* APARICIÓN DE LOS TEXTOS */
+/* TEXTOS */
 
 .text-line {
   opacity: 0;
@@ -146,7 +146,7 @@ button:hover {
   transform: translateY(0);
 }
 
-/* INDICADOR DEL RECORRIDO */
+/* PROGRESO */
 
 .progress {
   position: fixed;
@@ -180,7 +180,7 @@ button:hover {
   font-size: 14px;
 }
 
-/* MÚSICA SIN VENTANA VISIBLE */
+/* BOTÓN DE MÚSICA */
 
 .music {
   position: fixed;
@@ -196,22 +196,28 @@ button:hover {
   background: rgba(0,0,0,.65);
 }
 
-/* El reproductor queda fuera de la pantalla */
+/*
+  REPRODUCTOR INVISIBLE:
+  permanece fuera de la pantalla para que
+  no aparezca el cuadro de YouTube.
+*/
+
 #player {
-  position: fixed;
-  width: 200px;
-  height: 200px;
-  left: -500px;
-  top: -500px;
-  opacity: 0;
-  pointer-events: none;
-  overflow: hidden;
+  position: fixed !important;
+  width: 1px !important;
+  height: 1px !important;
+  left: -10000px !important;
+  top: -10000px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  border: 0 !important;
 }
 
 #player iframe {
-  width: 200px;
-  height: 200px;
-  border: 0;
+  width: 1px !important;
+  height: 1px !important;
+  border: 0 !important;
 }
 
 /* ANIMACIÓN */
@@ -242,6 +248,8 @@ button:hover {
 
 <body>
 
+<!-- INDICADOR -->
+
 <div class="progress">
   <span class="dot active"></span>
   <span class="dot"></span>
@@ -266,7 +274,7 @@ button:hover {
   </div>
 </section>
 
-<!-- PRIMER MOMENTO -->
+<!-- ESCENA 1 -->
 
 <section class="scene" id="scene1">
   <div class="content">
@@ -281,7 +289,7 @@ button:hover {
   </div>
 </section>
 
-<!-- SEGUNDO MOMENTO -->
+<!-- ESCENA 2 -->
 
 <section class="scene" id="scene2">
   <div class="content">
@@ -296,7 +304,7 @@ button:hover {
   </div>
 </section>
 
-<!-- LA CARTA -->
+<!-- ESCENA 3 -->
 
 <section class="scene" id="scene3">
   <div class="content">
@@ -311,7 +319,7 @@ button:hover {
   </div>
 </section>
 
-<!-- AGRADECIMIENTO -->
+<!-- ESCENA 4 -->
 
 <section class="scene" id="scene4">
   <div class="content">
@@ -327,7 +335,7 @@ button:hover {
   </div>
 </section>
 
-<!-- DESPEDIDA -->
+<!-- ESCENA 5 -->
 
 <section class="scene" id="scene5">
   <div class="content">
@@ -363,7 +371,7 @@ button:hover {
 
 <!-- MÚSICA -->
 
-<div id="player"></div>
+<div id="player" aria-hidden="true"></div>
 
 <div class="music">
   <button id="musicButton" onclick="toggleMusic()">
@@ -372,6 +380,7 @@ button:hover {
 </div>
 
 <script>
+
 const scenes = [
   "intro",
   "scene1",
@@ -424,25 +433,29 @@ function toggleMusic() {
   const button = document.getElementById("musicButton");
 
   if (!musicStarted) {
+
     player.innerHTML = `
       <iframe
         src="https://www.youtube-nocookie.com/embed/7h2ryr_uUEs?autoplay=1&controls=0&rel=0"
         title="Zoé - Labios Rotos"
-        allow="autoplay; encrypted-media; picture-in-picture"
-        allowfullscreen>
+        allow="autoplay; encrypted-media">
       </iframe>
     `;
 
     musicStarted = true;
     button.textContent = "♫ Detener música";
+
   } else {
+
     player.innerHTML = "";
     musicStarted = false;
     button.textContent = "♫ Escuchar música";
+
   }
 }
 
 showText(document.getElementById("intro"));
+
 </script>
 
 </body>
